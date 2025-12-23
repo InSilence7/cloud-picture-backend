@@ -1,0 +1,50 @@
+#1端口号
+server:
+  port: 8200
+  servlet:
+    #接口地址前缀
+    context-path: /api
+
+spring:
+  #项目名称
+  application:
+    name: cloud-picture-backend
+
+  #数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cloud_picture?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true
+    username: root
+    password: 594200
+
+#MP配置
+mybatis-plus:
+  configuration:
+    # MyBatis 配置
+    map-underscore-to-camel-case: false
+    #仅在开发环境打印日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+  global-config:
+    # 全局配置
+    db-config:
+      # 数据库配置
+      id-type: auto
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+
+#接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: 接口文档
+    version: 1.0
+    group:
+      #控制层扫描包路径
+      default:
+
+        api-rule: package
+        api-rule-resources:
+          - com.gift.cloudpicturebackend.controller

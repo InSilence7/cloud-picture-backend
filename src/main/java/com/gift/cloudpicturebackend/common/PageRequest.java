@@ -1,0 +1,33 @@
+package com.gift.cloudpicturebackend.common;
+
+import lombok.Data;
+
+/**
+ * - @Author: 先替宇宙收下
+ * - @Date: 2025-10-24 19:41。
+ * - @Description: 通用分页请求类
+ */
+
+@Data
+public class PageRequest {
+    /**
+     * 当前页号
+     */
+    private int current = 1;
+
+    /**
+     * 页面大小
+     */
+    private int pageSize = 10;
+
+    /**
+     * 排序字段
+     */
+    private String sortField;
+
+    /**
+     * 排序顺序（默认升序）
+     */
+    private String sortOrder = "descend";
+
+}
